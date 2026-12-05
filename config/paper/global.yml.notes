@@ -1,0 +1,5 @@
+# Notas de configuración
+
+No se fuerza aquí un paper-global.yml inventado: la estructura exacta cambia según la versión de Paper/Purpur. Generar primero los archivos con Purpur 1.21.4 y ajustar únicamente claves existentes.
+
+Objetivo: mantener valores conservadores, evitar límites agresivos de entidades que rompan granjas y preservar mecánicas vanilla.
