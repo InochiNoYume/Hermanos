@@ -9,31 +9,37 @@ El grupo `default` ya es el grupo base de LuckPerms. Crea `admin` y haz que here
 ```text
 lp creategroup admin
 lp group admin parent add default
+lp group admin permission set luckperms.* true
 ```
+
+El comodín anterior solo concede administración de LuckPerms al grupo `admin`; no concede permisos de todos los plugins.
 
 ## 2. Asignar al propietario
 
-Sustituye `NOMBRE_DEL_PROPIETARIO` por el nombre exacto de la cuenta autenticada del propietario:
+Sustituye `NOMBRE_DEL_PROPIETARIO` por el nombre exacto de la cuenta autenticada:
 
 ```text
 lp user NOMBRE_DEL_PROPIETARIO parent set admin
-op NOMBRE_DEL_PROPIETARIO
 ```
 
-El comando `op` debe ejecutarse solo para la cuenta del propietario y desde la consola. No concedas OP a los demás jugadores.
+No ejecutes `op` para ninguna cuenta. GraveVault permite a operadores saltarse la protección de tumbas; mantener a todas las cuentas sin OP evita esa excepción.
 
 ## 3. Jugadores normales
 
 Los demás jugadores deben permanecer en `default`. No hace falta asignarles el grupo manualmente si no se ha cambiado el grupo predeterminado.
 
-## 4. Verificación
+## 4. Permisos administrativos restantes
+
+Los permisos de EssentialsX y de los demás plugins se añadirán uno por uno cuando sus nodos estén verificados en la documentación de la versión instalada o mediante una prueba controlada con `lp verbose`. No se inventarán nodos ni se concederán comodines generales.
+
+## 5. Verificación
 
 Con el servidor encendido:
 
 - Comprueba `lp listgroups`.
 - Comprueba `lp user NOMBRE_DEL_PROPIETARIO info`.
-- Entra con una cuenta normal y verifica que no pueda usar comandos administrativos.
-- Comprueba que el propietario sí pueda administrar el servidor.
-- Si un plugin necesita permisos específicos, identifica sus nodos con su documentación oficial o con `lp verbose` durante una prueba controlada.
+- Comprueba que los jugadores normales permanezcan en `default`.
+- Verifica que ninguna cuenta aparezca como operador.
+- Prueba que el propietario pueda administrar LuckPerms y que no tenga acceso de operador a tumbas ajenas.
 
-No añadas nodos inventados ni uses comodines para todos los jugadores. La base de datos de LuckPerms se genera en el servidor y no debe subirse al repositorio.
+La base de datos de LuckPerms se genera en el servidor y no debe subirse al repositorio.
