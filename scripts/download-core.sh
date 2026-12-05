@@ -15,6 +15,7 @@ PLUGIN_VERSIONS=(
 
 command -v curl >/dev/null || { echo "Falta curl." >&2; exit 1; }
 command -v jq >/dev/null || { echo "Falta jq." >&2; exit 1; }
+command -v sha512sum >/dev/null || { echo "Falta sha512sum." >&2; exit 1; }
 mkdir -p "$OUT/plugins" "$OUT/world/datapacks"
 
 echo "[1/3] Descargando Purpur $MC_VERSION build $PURPUR_BUILD..."
