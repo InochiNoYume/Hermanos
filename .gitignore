@@ -1,0 +1,47 @@
+# Binarios y servidores
+*.jar
+*.war
+*.zip
+*.tar
+*.gz
+*.7z
+*.exe
+
+# Mundos y datos generados
+world/
+world_nether/
+world_the_end/
+**/region/
+**/entities/
+**/poi/
+**/playerdata/
+**/stats/
+**/advancements/
+backups/
+**/backups/
+logs/
+*.log
+
+# Bases de datos y datos privados
+*.db
+*.sqlite
+*.sqlite3
+*.mv.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.bin
+*.dat
+usercache.json
+whitelist.json
+ops.json
+banned-players.json
+banned-ips.json
+
+# Claves, secretos y archivos locales
+*.pem
+*.key
+.env
+.env.*
+secrets/
+credentials/
