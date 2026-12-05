@@ -9,7 +9,7 @@ Archivo: `plugins/GraveVault/config.yml`
 
 ## Protección de acceso
 
-La ficha del plugin indica que GraveVault crea tumbas protegidas con acceso exclusivo del propietario, pero también declara una excepción para operadores (OP). Por eso, para cumplir la regla estricta del servidor:
+La ficha de GraveVault declara compatibilidad con Minecraft 1.21–1.21.8 y acceso exclusivo del propietario, pero también una excepción para operadores (OP). Para el servidor 1.21.4, seleccionar una versión publicada cuya ficha incluya esa versión. Por eso, para cumplir la regla estricta del servidor:
 
 - No asignar OP a ninguna cuenta de jugador, incluido el propietario.
 - Administrar el servidor desde la consola de McServerHost.
