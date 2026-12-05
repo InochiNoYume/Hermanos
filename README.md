@@ -9,14 +9,14 @@ Proyecto de servidor privado Minecraft Java para tres jugadores, alojado en Embo
 - Java: **21**
 - Recursos del hosting: **3 GB RAM**, **100 % CPU**
 - Jugadores: **3**
-- Modalidad: Survival privado, sin autenticación premium
+- Modalidad: Survival privado con autenticación oficial
 - Mundo: nuevo, generación ilimitada (sin world border artificial)
 - Estilo: vanilla mejorado + exploración + RPG de progresión profunda
 - Tumbas: protegidas; solo el propietario puede recuperar sus objetos
 
 ## Objetivo de rendimiento
 
-Mantener el servidor ligero y estable. El límite de memoria Java se ajustará después de conocer la memoria que Embotic reserva al sistema y al proceso; no se asumirá que los 3 GB completos están disponibles para el heap. Valores iniciales de configuración: `view-distance=6`, `simulation-distance=4`, máximo 3 jugadores.
+Mantener el servidor ligero y estable. El límite de memoria Java se ajustará después de conocer la memoria que Embotic reserva al sistema y al proceso; no se asumirá que los 3 GB completos están disponibles para el heap. Valores iniciales: `view-distance=6`, `simulation-distance=4`, máximo 3 jugadores.
 
 ## Contenido planeado
 
@@ -26,17 +26,16 @@ Mantener el servidor ligero y estable. El límite de memoria Java se ajustará d
 - CoreProtect: auditoría de bloques.
 - AuraSkills: progresión RPG.
 - Plugin de tumbas con protección real por propietario: pendiente de validar versión y comportamiento en 1.21.4.
-- AuthMe Reloaded: autenticación para modo offline, pendiente de validar versión y configurar junto con whitelist.
 - Datapack Dungeons and Taverns compatible con Minecraft 1.21.4, previa validación del paquete exacto.
 
-## Seguridad importante
+## Seguridad
 
-El modo offline (`online-mode=false`) permite clientes sin autenticación oficial, pero facilita la suplantación de nombres si no se configura una capa de autenticación. Se usará whitelist y un plugin de autenticación compatible; se probará que los UUID, permisos, tumbas y datos persistentes no puedan confundirse entre jugadores. No publicar contraseñas, tokens, IP privada ni archivos `ops.json`, `whitelist.json`, `usercache.json` o bases de datos en GitHub.
+El servidor mantendrá la autenticación oficial activada (`online-mode=true`) y whitelist. No se configurará un modo que omita la verificación de identidad. No publicar contraseñas, tokens, IP privada ni archivos `ops.json`, `whitelist.json`, `usercache.json` o bases de datos en GitHub.
 
-## Estructura del repositorio
+## Repositorio y ZIP
 
-Este repositorio contiene documentación, configuraciones plantilla y scripts. No se subirán mundos, datos privados ni binarios de plugins cuya redistribución no esté autorizada. El paquete ZIP final se construirá con dependencias oficiales verificadas y configuraciones listas para completar en Embotic.
+Este repositorio contiene documentación, configuraciones plantilla y scripts. No se subirán mundos, datos privados ni binarios de plugins cuya redistribución no esté autorizada. El ZIP final incluirá configuraciones propias y dependencias obtenidas de fuentes oficiales, siempre que sus licencias permitan redistribuirlas; en caso contrario, incluirá instrucciones para descargarlas oficialmente.
 
 ## Estado
 
-Fase 1: estructura y especificación del proyecto. Descargas, configuración final y ZIP quedan para las siguientes fases.
+Fase 1: estructura y especificación del proyecto creada. La validación de versiones, configuración, pruebas y ZIP quedan para las siguientes fases.
