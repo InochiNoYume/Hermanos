@@ -1,0 +1,43 @@
+project: SURVIVAL-D
+minecraft: "1.21.4"
+server_software: Purpur
+server_software_version: "1.21.4"
+java: 21
+hosting: Embotic
+resources:
+  ram_total_mb: 3072
+  java_heap_initial_mb: 1024
+  java_heap_max_mb: 2304
+  cpu_limit_percent: 100
+  max_players: 3
+server:
+  view_distance: 6
+  simulation_distance: 4
+  difficulty: hard
+  pvp: false
+  world_border: disabled
+  whitelist: true
+  online_mode: false
+plugins:
+  - id: EssentialsX
+    role: commands-and-homes
+    status: verify-release-for-1.21.4
+  - id: LuckPerms
+    role: permissions
+    status: verify-release-for-1.21.4
+  - id: CoreProtect
+    role: block-audit
+    status: verify-release-for-1.21.4
+  - id: AuraSkills
+    role: deep-rpg-progression
+    status: verify-release-for-1.21.4
+  - id: AuthMeReloaded
+    role: offline-mode-authentication
+    status: verify-release-and-security-configuration
+  - id: Graves
+    role: owner-only-death-graves
+    status: select-and-test-compatible-plugin
+datapacks:
+  - id: Dungeons-and-Taverns
+    minecraft: "1.21.4"
+    status: verify-exact-release-and-worldgen-compatibility
