@@ -63,7 +63,7 @@ database:
     port: 3306
     database: db
     username: root
-    password: pass
+    password: ''
     maxPoolSize: 10
     tablePrefix: sr_
     connectionOptions: sslMode=trust&serverTimezone=UTC
