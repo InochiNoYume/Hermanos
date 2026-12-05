@@ -27,8 +27,9 @@
 
 - Inicio limpio, sin errores ni plugins deshabilitados.
 - Acceso únicamente de cuentas autorizadas en la lista blanca.
-- LuckPerms: jugador normal sin comandos administrativos y propietario con control administrativo.
-- GraveVault: una tumba solo puede ser abierta y recuperada por su propietario.
+- LuckPerms: jugador normal sin comandos administrativos y propietario con permisos administrativos granulares.
+- GraveVault: un jugador no puede abrir ni recuperar los objetos de la tumba de otro.
+- No asignar OP a cuentas de jugadores: GraveVault contempla una excepción de acceso para operadores. La administración del servidor se hará desde la consola y con permisos específicos verificados.
 - AuraSkills: progresión y datos persistentes después de reiniciar.
 - OnePlayerSleep: descanso con el grupo.
 - CoreProtect: registro de acciones esperado.
