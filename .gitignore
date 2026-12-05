@@ -1,0 +1,28 @@
+# Server runtime
+world/
+world_nether/
+world_the_end/
+plugins/*/*.db
+plugins/*/*.sqlite
+plugins/*/userdata/
+logs/
+crash-reports/
+cache/
+backups/*
+*.log
+*.jar
+*.zip
+*.tar.gz
+*.bak
+*.old
+
+# Secrets and player data
+ops.json
+whitelist.json
+usercache.json
+banned-players.json
+banned-ips.json
+server.properties
+.env
+*.key
+*.pem
