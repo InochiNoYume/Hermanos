@@ -2,45 +2,49 @@
 
 Estado del repositorio `main`. Una carpeta de configuración no demuestra que el JAR esté instalado ni que el plugin haya arrancado correctamente.
 
-## Configuraciones presentes
+## Plugins seleccionados
 
-| Plugin | Carpeta de configuración | Estado |
+| Plugin | Función | Estado en GitHub |
 |---|---|---|
-| EssentialsX | `plugins/Essentials/` | Configuración presente |
-| LuckPerms | `plugins/LuckPerms/` | Configuración presente |
-| CoreProtect | `plugins/CoreProtect/` | Configuración presente |
-| AuraSkills | `plugins/AuraSkills/` | Configuración presente |
-| GraveVault | `plugins/GraveVault/` | Configuración presente; falta prueba en el servidor |
-| GSit | `plugins/GSit/` | Configuración presente |
-| OnePlayerSleep | `plugins/OnePlayerSleep/` | Configuración presente |
-| SkinsRestorer | `plugins/SkinsRestorer/` | Configuración presente |
-| Vault | `plugins/Vault/` | Configuración presente |
+| EssentialsX | Comandos, hogares y utilidades | Configuración presente |
+| LuckPerms | Grupos y permisos | Configuración presente; falta aplicar los grupos en el servidor |
+| CoreProtect | Registro y auditoría de cambios | Configuración presente |
+| AuraSkills | Progresión RPG | Configuración presente; idioma español seleccionado |
+| GraveVault | Tumbas privadas | Configuración presente; falta prueba de acceso |
+| GSit | Sentarse, recostarse y arrastrarse | Configuración y traducción española preparadas |
+| OnePlayerSleep | Permitir saltar la noche con un jugador | Configuración y mensajes españoles preparados |
+| SkinsRestorer | Gestión de skins | Configuración en español |
+| Vault | API puente para integraciones | Configuración presente |
+| spark | Diagnóstico de rendimiento | Configuración presente; comprobar si Purpur ya lo incluye |
+| bStats | Métricas anónimas de plugins | Configuración presente; no requiere instalarlo por separado si viene integrado |
 
 ## Decisiones: fuera del proyecto
 
 - **Chunky:** descartado. No se instalará.
 - **GriefPrevention:** descartado. No se instalará; el diseño actual no incluye protección de terrenos mediante este plugin.
-- **pey(a)Auth / peyaAuth:** configuraciones heredadas retiradas del repositorio. No forma parte de los plugins seleccionados.
+- **peyajAuth:** sus configuraciones heredadas fueron retiradas del repositorio. No forma parte de los plugins seleccionados; el servidor usa autenticación oficial.
 
-## Pendientes reales
+## Compatibilidad y selección de versiones
 
-- Confirmar en McServerHost que Purpur 1.21.4 y Java 21 están activos.
-- Instalar los JAR de los plugins seleccionados y comprobar que todos arrancan sin errores.
-- Terminar y probar la configuración de LuckPerms.
-- Probar GraveVault con dos cuentas normales y confirmar que un jugador no pueda abrir la tumba de otro. No asignar OP a ninguna cuenta: GraveVault tiene una excepción de acceso para operadores.
-- Revisar la traducción española de AuraSkills y el idioma disponible de GraveVault.
-- Revisar persistencia de datos, rendimiento y copias de seguridad.
-- **Dungeons and Taverns 4.6.3:** reservado para el final, antes de crear el mundo definitivo. No instalar todavía.
+- Servidor previsto: Purpur 1.21.4 con Java 21.
+- EssentialsX: la configuración presente fue generada para 2.21.0, versión que declara compatibilidad con Minecraft 1.21.4.
+- GraveVault: su ficha declara compatibilidad con Minecraft 1.21–1.21.8 y acceso exclusivo del propietario, con excepción para OP.
+- Para los demás plugins, descargar solo una versión cuya ficha indique compatibilidad con Minecraft 1.21.4 y Bukkit/Paper/Purpur. No instalar automáticamente la versión más nueva si está destinada a otra versión de Minecraft o Java.
 
-## Pruebas antes de abrir el servidor
+## Pendientes reales en McServerHost
 
-1. Inicio limpio, sin errores ni plugins deshabilitados.
-2. Lista blanca y autenticación oficial activas.
-3. Jugador normal sin permisos administrativos.
-4. Ninguna cuenta de jugador con OP, para mantener la regla estricta de tumbas privadas.
-5. AuraSkills conserva la progresión después de reiniciar.
-6. OnePlayerSleep funciona con el grupo.
-7. CoreProtect registra las acciones esperadas.
-8. Rendimiento y memoria estables con hasta tres jugadores.
+1. Confirmar Purpur 1.21.4 y Java 21.
+2. Instalar los JAR elegidos y comprobar que todos cargan sin errores.
+3. Aplicar los grupos de LuckPerms usando `permissions/SETUP.md`.
+4. Probar GraveVault con dos cuentas normales y verificar que una no pueda abrir la tumba de la otra.
+5. Confirmar que ninguna cuenta de jugador tenga OP.
+6. Comprobar progresión y guardado de AuraSkills.
+7. Probar GSit, OnePlayerSleep, SkinsRestorer y CoreProtect dentro del juego.
+8. Confirmar el comando `/spark` antes de instalar un JAR adicional de spark.
+9. Revisar copias de seguridad, memoria y rendimiento con hasta tres jugadores.
 
-> Este inventario describe el estado del repositorio. La instalación y las pruebas reales deben confirmarse en McServerHost.
+## Datapack
+
+**Dungeons and Taverns 4.6.3** se mantiene reservado para el final, antes de crear el mundo definitivo. No instalar todavía.
+
+> Este inventario describe archivos del repositorio. No certifica que los JAR estén instalados ni que el servidor haya superado pruebas reales.
