@@ -1,0 +1,269 @@
+# peyajAuth Configuration File
+
+# Restrict players who are not authenticated yet
+freeze-player-before-login: true
+
+# Restrictions during authentication phase
+restrictions:
+  disable-damage: true
+  disable-hunger: true
+  allowed-commands:
+    - "/help"
+    - "/report"
+  # Apply blindness potion effect while unauthenticated
+  blindness: true
+  # If true, hides all inventory items on the player's screen until they are authenticated
+  hide-inventory: true
+  # Ghost mode: Hides unauthenticated players from authenticated players and vice versa (prevents spawn clutter)
+  ghost-mode: false
+  # Spectator mode on join: Temporarily sets unauthenticated players to SPECTATOR mode upon joining,
+  # and restores their original game mode (Survival, Creative, Adventure) upon successful login.
+  spectator-on-join: false
+
+# Language configuration: 'auto' (detects client language: 'en', 'es', 'ru', 'uk', 'zh', 'pt', 'id', 'fr', 'de', 'tr'), or specific code
+language: "auto"
+
+# Data-driven Graphical Dialog UI screen for Minecraft 1.21.6+ clients (Paper 26.2+)
+dialog:
+  # Enable native graphical Dialog screens for login and registration
+  enabled: false
+  # Allow closing the dialog window with Escape key
+  can-close-with-escape: false
+  # Include cancel button in the dialog window (executes /logout)
+  show-cancel-button: false
+  # Include disconnect button in the dialog window (executes /disconnect)
+  show-disconnect-button: true
+  # Suppress periodic chat and title reminders while Dialog UI is open
+  suppress-chat-reminders: true
+  # Password input field width in pixels
+  input-width: 200
+
+# Visual screen titles displayed during authentication
+titles:
+  enabled: true
+  # Timings in ticks (20 ticks = 1 second)
+  fadeIn: 10
+  stay: 60
+  fadeOut: 10
+  register:
+    title: "<gradient:gold:yellow>peyajAuth</gradient>"
+    subtitle: "<yellow>Please register using <gold>/register <password> <password></gold></yellow>"
+  login:
+    title: "<gradient:gold:yellow>peyajAuth</gradient>"
+    subtitle: "<yellow>Please login using <gold>/login <password></gold></yellow>"
+
+# Authentication spawn lobby teleportation
+spawn:
+  enabled: false
+  # If true, teleports players back to their previous position upon successful login
+  teleport-back-on-login: true
+  # If true, all players (including premium/auto-logged in ones) are forced to spawn on join and stay there
+  force-spawn: false
+  world: "world"
+  x: 0.0
+  y: 64.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
+
+# Timeout in seconds to complete authentication before being kicked (set to 0 or -1 to disable)
+# Timeout for registered players to log in
+login-timeout: 60
+# Timeout for new players to register
+register-timeout: 120
+
+# Live authentication timeout countdown bar (shown while unauthenticated when timeout > 0)
+countdown:
+  enabled: true
+  # Display mode: 'bossbar' or 'actionbar'
+  mode: "bossbar"
+  # BossBar color: RED, YELLOW, GREEN, BLUE, PINK, PURPLE, WHITE
+  color: "YELLOW"
+  # Format displayed to unauthenticated players ({seconds} = remaining seconds)
+  format: "<yellow>Please authenticate within <gold><bold>{seconds}s</bold></gold></yellow>"
+
+# Password rules configuration
+password:
+  minimum-length: 8
+  maximum-length: 64
+  require-number: true
+  require-uppercase: true
+  require-lowercase: true
+  require-symbol: false
+  # If true, prevents players from registering passwords matching or containing their username
+  disallow-username: true
+  # Blacklisted weak passwords that players cannot use for registration
+  unsafe-passwords:
+    - "123456"
+    - "password"
+    - "qwerty"
+    - "admin123"
+    - "12345678"
+    - "123456789"
+    - "help"
+
+# Brute force protection settings
+brute-force:
+  enabled: true
+  max-attempts: 5
+  cooldown-minutes: 10
+  ip-lock-enabled: true
+  admin-notifications: true
+
+# Session settings
+session:
+  # If true, players who briefly disconnect (e.g. game crash) can rejoin without re-typing their password
+  # as long as they rejoin within the timeout window from the same IP address.
+  enabled: true
+  # Supported suffixes: m (minutes), h (hours), d (days)
+  timeout: 5m
+  # If true, allows session resumption from the same subnet (/24 for IPv4, /64 for IPv6)
+  # Useful for players with dynamic IPs or mobile data connections whose last IP octet rotates.
+  subnet-check: false
+
+# Remember login settings (IP and token based)
+remember-login:
+  # If true, keeps players logged in over multiple days so they don't have to authenticate every time.
+  # WARNING: Enabling this will OVERRIDE/OVERLAP the shorter session timeout configuration above,
+  # extending the token expiration to the duration defined below (default: 7 days).
+  enabled: false
+  duration: 7d
+
+# Captcha verification
+captcha:
+  enabled: false
+  # Modes: 'chat' or 'gui'
+  mode: chat
+
+# Sound effects for authentication events
+# Set to 'none' or leave empty to disable a sound.
+# Use standard Bukkit Sound names (e.g. ENTITY_EXPERIENCE_ORB_PICKUP, ENTITY_PLAYER_LEVELUP)
+sounds:
+  enabled: true
+  premium-autologin: "ENTITY_PLAYER_LEVELUP"
+  session-autologin: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  login-success: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  register-success: "ENTITY_PLAYER_LEVELUP"
+  login-failure: "ENTITY_VILLAGER_NO"
+  captcha-prompt: "BLOCK_NOTE_BLOCK_BELL"
+  captcha-success: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  captcha-failure: "ENTITY_VILLAGER_NO"
+  brute-force-lock: "BLOCK_ANVIL_LAND"
+  auth-reminder: "BLOCK_NOTE_BLOCK_PLING"
+
+
+# Debug and logging level
+debug: false
+# Verbose mode
+verbose: false
+
+# Hashing security configurations
+security:
+  # Regex pattern of allowed characters in the player name.
+  # Leave empty ("") to allow default Minecraft and Bedrock username patterns.
+  # Both 'allowed-username-regex' and 'allowedNicknameCharacters' are supported.
+  # Example to block bot names like lobbyLink: "^(?!.*(?i)lobbylink)[a-zA-Z0-9_]*$"
+  allowed-username-regex: ""
+
+  # Optional regex pattern of explicitly banned usernames or bot keywords.
+  # If a connecting username matches this regex, they are immediately disconnected.
+  # Example: "(?i).*(lobbylink|discord\\.gg|mc-server).*"
+  banned-username-regex: ""
+
+  # Prevent duplicate logins while a player with the same username is already connected.
+  # This stops bot attacks from kicking legitimate players with "You logged in from another location".
+  prevent-duplicate-login: true
+
+  # If true, allows a reconnecting player with the exact same IP address to rejoin and kick
+  # their previous stale session (e.g. after a client crash or timeout).
+  allow-same-ip-reconnect: true
+
+  # Unrestricted player/bot/NPC names that bypass authentication checks (wildcards supported)
+  # Example:
+  # unrestricted-names:
+  #   - "BuildCraft"
+  #   - "[Citizens]*"
+  #   - "ServerBot_*"
+  # unrestricted-names: []
+  unrestricted-names: []
+
+  # Account IP lock: Binds specific account names to allowed IP addresses or subnets.
+  # If a player connects with a restricted username from an IP that does not match, they are kicked.
+  # Wildcards (*) and subnets are supported (format: "Username;AllowedIP_or_Pattern").
+  # Example:
+  # account-ip-locks:
+  #   - "Peyaj;192.168.1.*"
+  #   - "AdminUser;10.0.0.50"
+  account-ip-locks: []
+
+  # Hashing algorithm: 'sha256' (default, highly recommended for zero-lag logins), 'argon2', or 'bcrypt'
+  algorithm: sha256
+
+  # Cooldown in seconds preventing players from executing /logout during PvP combat (set to 0 to disable)
+  combat-logout-cooldown: 10
+
+  # Max registration accounts allowed per IP address (set to 0 to disable limit)
+  max-accounts-per-ip: 2
+  
+  # Argon2 specific parameters
+  argon2:
+    # Options: 'id' (default, recommended), 'i', 'd'
+    type: id
+    # Memory usage in KiB (default: 16384 = 16MB)
+    memory: 16384
+    # CPU iterations/passes (default: 2)
+    iterations: 2
+    # Degree of parallelism/threads (default: 1)
+    parallelism: 1
+
+  # BCrypt specific parameters
+  bcrypt:
+    # Logarithmic cost factor (default: 10)
+    rounds: 10
+
+# Automated SQLite database backup settings
+# (Backups are compressed in GZIP format to save disk space)
+database-backups:
+  enabled: true
+  # Interval in hours between backups (default: 24 hours)
+  interval-hours: 24
+  # Maximum number of backup files to keep (oldest are deleted automatically)
+  retention-limit: 7
+
+# SMTP configuration for recovery and verification emails
+email:
+  enabled: false
+  host: "smtp.gmail.com"
+  port: 587
+  username: "your-email@gmail.com"
+  password: "your-app-password"
+  ssl: false # Set to true if using port 465 (SSL), false for port 587 (STARTTLS)
+  from-name: "peyajAuth Verification"
+
+# Proxy-to-backend authentication bridge security settings
+bridge:
+  # Secret key to verify sync packets received from Velocity.
+  # If configured, incoming packets without a matching HMAC signature are dropped.
+  secret: ""
+
+# Discord Webhook Integration
+# Send real-time security alerts and administrative audit logs to a Discord channel
+webhook:
+  enabled: false
+  # Discord webhook URL (e.g., https://discord.com/api/webhooks/...)
+  url: ""
+  # Custom bot name displayed on webhook messages
+  bot-name: "peyajAuth"
+  # Custom avatar image URL for the webhook bot
+  avatar-url: ""
+  # Mask the last part of IP addresses for privacy/GDPR (e.g., 192.168.1.***)
+  mask-ips: false
+  # Event toggles
+  events:
+    register: true
+    login-success: false
+    login-failed: true
+    lockout: true
+    password-change: true
+    two-factor: true
+    admin-actions: true
