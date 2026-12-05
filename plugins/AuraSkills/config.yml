@@ -14,7 +14,7 @@ sql:
   port: 3306
   database: auraskills
   username: root
-  password: pass
+  password: ''
   load_delay: 0
   always_load_on_join: false
   ssl: false
