@@ -20,7 +20,7 @@ Estado del repositorio `main`. Una carpeta de configuración no demuestra que el
 
 - **Chunky:** descartado. No se instalará.
 - **GriefPrevention:** descartado. No se instalará; el diseño actual no incluye protección de terrenos mediante este plugin.
-- **pey(a)Auth / peyaAuth:** fuera de la configuración recomendada. El servidor conservará la autenticación oficial de Minecraft.
+- **pey(a)Auth / peyaAuth:** configuraciones heredadas retiradas del repositorio. No forma parte de los plugins seleccionados.
 
 ## Pendientes reales
 
