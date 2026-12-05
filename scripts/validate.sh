@@ -16,7 +16,11 @@ grep -Eq '^max-players=3$' config/server.properties.template
 grep -Eq '^view-distance=6$' config/server.properties.template
 grep -Eq '^simulation-distance=4$' config/server.properties.template
 
-for script in scripts/*.sh; do\n  bash -n "$script" || { echo "Sintaxis inválida: $script" >&2; exit 1; }\ndone\n\nif find . -type f \( -name '*.jar' -o -name '*.db' -o -name '*.sqlite' -o -name 'ops.json' -o -name 'whitelist.json' -o -name '.env' \) -not -path './.git/*' | grep -q .; then
+for script in scripts/*.sh; do
+  bash -n "$script" || { echo "Sintaxis inválida: $script" >&2; exit 1; }
+done
+
+if find . -type f \( -name '*.jar' -o -name '*.db' -o -name '*.sqlite' -o -name 'ops.json' -o -name 'whitelist.json' -o -name '.env' \) -not -path './.git/*' | grep -q .; then
   echo "Se encontraron binarios o datos privados que no deben versionarse." >&2
   exit 1
 fi
