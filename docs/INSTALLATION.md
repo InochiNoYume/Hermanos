@@ -1,6 +1,6 @@
 # Instalación y mantenimiento
 
-## Base técnica
+## Base técnica prevista
 
 - Minecraft Java 1.21.4
 - Purpur 1.21.4
@@ -16,28 +16,27 @@
 ## Preparación
 
 1. Configurar Java 21 y Purpur 1.21.4 en el panel del hosting.
-2. Configurar autenticación oficial y lista blanca. Revisa `docs/SECURITY.md`.
+2. Mantener autenticación oficial y lista blanca. Consultar `docs/SECURITY.md`.
 3. Iniciar una vez para generar las configuraciones de la versión instalada.
-4. Detener el servidor correctamente.
-5. Respaldar el servidor fuera de GitHub.
-6. Instalar plugins desde sus páginas oficiales y verificar compatibilidad con 1.21.4.
-7. Copiar únicamente las configuraciones saneadas desde este repositorio.
-
-## Aplicación de configuraciones
-
-Respetar las rutas y nombres generados por cada plugin. No reemplazar configuraciones completas de otra versión. Iniciar y revisar la consola para detectar errores antes de permitir el acceso.
+4. Detener el servidor correctamente y crear una copia de seguridad fuera de GitHub.
+5. Instalar los plugins seleccionados desde sus fuentes oficiales y verificar compatibilidad con 1.21.4.
+6. Copiar únicamente las configuraciones saneadas de este repositorio.
+7. Iniciar y revisar la consola antes de permitir el acceso.
 
 ## Pruebas mínimas
 
-- Inicio limpio sin errores ni plugins deshabilitados.
+- Inicio limpio, sin errores ni plugins deshabilitados.
 - Acceso únicamente de cuentas autorizadas en la lista blanca.
-- Permisos: jugador normal sin comandos administrativos.
-- Protección de terrenos con GriefPrevention.
-- Acceso exclusivo del propietario a cada tumba con GraveVault.
-- Progresión de AuraSkills y persistencia tras reiniciar.
-- Descanso con OnePlayerSleep.
-- Exploración y generación de chunks sin caídas de TPS.
-- Rendimiento y memoria con hasta tres jugadores.
+- LuckPerms: jugador normal sin comandos administrativos y propietario con control administrativo.
+- GraveVault: una tumba solo puede ser abierta y recuperada por su propietario.
+- AuraSkills: progresión y datos persistentes después de reiniciar.
+- OnePlayerSleep: descanso con el grupo.
+- CoreProtect: registro de acciones esperado.
+- Rendimiento y memoria estables con hasta tres jugadores.
+
+## Orden del cierre
+
+El datapack Dungeons and Taverns 4.6.3 se instalará al final, justo antes de crear el mundo definitivo. No generar el mundo final antes de ese paso, porque sus estructuras aparecen en chunks nuevos.
 
 ## Estado
 
