@@ -37,13 +37,14 @@ plugins:
     role: deep-rpg-progression
     source: "https://hangar.papermc.io/Archy/AuraSkills/versions/"
   - id: GraveVault
-    version: "latest-validated-for-1.21.4"
+    version: "pending-validation"
     role: owner-only-death-graves
     source: "https://modrinth.com/plugin/gravevault"
     status: validate-jar-and-owner-protection-before-install
 datapacks:
   - id: Dungeons-and-Taverns
     version: "4.6.3"
+    version_id: "Gu9qNQfD"
     minecraft: "1.21.4"
-    source: "https://modrinth.com/datapack/dungeons-and-taverns"
-    status: verify-exact-file-and-license-before-packaging
+    source: "https://modrinth.com/datapack/dungeons-and-taverns/version/Gu9qNQfD"
+    status: source-and-compatibility-verified; download-locally-only-arr-license
