@@ -1,15 +1,21 @@
-# Preparar descargas base
+# Descargas verificadas
 
-En un equipo Linux/macOS con `curl`, `jq` y `sha512sum` disponibles:
+En Linux/macOS con `curl`, `jq` y `sha512sum`:
 
 ```bash
 bash scripts/download-core.sh
 ```
 
-El script descarga:
-- Purpur 1.21.4, build 2416, desde la API oficial de Purpur.
-- Dungeons and Taverns 4.6.3 desde Modrinth y valida el SHA-512 publicado por Modrinth.
+Descarga en `build/server/`:
+- Purpur 1.21.4 build 2416.
+- EssentialsX 2.21.0.
+- LuckPerms Bukkit 5.5.71.
+- CoreProtect CE 23.0.
+- AuraSkills 2.2.8.
+- Dungeons and Taverns 4.6.3.
 
-Por defecto deja los archivos en `build/server/`, fuera del contenido versionado. El JAR del servidor queda en la raíz de ese directorio y el datapack en `world/datapacks/`.
+Los plugins y el datapack se resuelven mediante identificadores de versión concretos de Modrinth; el script comprueba el SHA-512 publicado para cada archivo cuando está disponible. No se suben binarios al repositorio.
 
-**Importante:** esta preparación no equivale a una instalación completa. Los plugins se deben descargar de sus páginas oficiales según las versiones fijadas en `manifest.yml`, y después probar en Purpur 1.21.4. GraveVault no se debe instalar hasta verificar su archivo exacto y probar con dos jugadores que solo el dueño pueda recuperar su tumba. Tampoco se ha probado el arranque en Embotic.
+**GraveVault está excluido deliberadamente** hasta validar el JAR concreto y comprobar con dos cuentas que nadie salvo el dueño pueda recuperar la tumba. El proyecto declara licencia ARR, por lo que tampoco se redistribuye.
+
+Este proceso prepara los archivos, pero no ejecuta el servidor ni prueba plugins. Para eso se necesita arrancarlo en el entorno de Embotic y revisar los registros.
