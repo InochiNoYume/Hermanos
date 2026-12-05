@@ -32,10 +32,16 @@ Mantener el servidor ligero y estable. El límite de memoria Java se ajustará d
 
 El servidor mantendrá la autenticación oficial activada (`online-mode=true`) y whitelist. No se configurará un modo que omita la verificación de identidad. No publicar contraseñas, tokens, IP privada ni archivos `ops.json`, `whitelist.json`, `usercache.json` o bases de datos en GitHub.
 
+## Preparar descargas
+
+Con `curl`, `jq` y `sha512sum` instalados, ejecuta `bash scripts/download-core.sh`. Descarga Purpur 1.21.4 build 2416 y Dungeons and Taverns 4.6.3 en `build/server/`; el datapack se verifica con el SHA-512 publicado por Modrinth. Consulta `scripts/DOWNLOADS.md`.
+
+Los plugins se descargan desde sus fuentes oficiales y no se incluyen en GitHub. GraveVault sigue bloqueado hasta comprobar el JAR exacto y probar el acceso exclusivo del propietario con dos cuentas.
+
 ## Repositorio y ZIP
 
-Este repositorio contiene documentación, configuraciones plantilla y scripts. No se subirán mundos, datos privados ni binarios de plugins cuya redistribución no esté autorizada. El ZIP final incluirá configuraciones propias y dependencias obtenidas de fuentes oficiales, siempre que sus licencias permitan redistribuirlas; en caso contrario, incluirá instrucciones para descargarlas oficialmente.
+Este repositorio contiene documentación, configuraciones plantilla y scripts. No se subirán mundos, datos privados ni binarios de plugins cuya redistribución no esté autorizada. `bash scripts/package.sh` genera un ZIP de configuración/documentación, no un servidor completo.
 
 ## Estado
 
-Fase 1: estructura y especificación del proyecto creada. La validación de versiones, configuración, pruebas y ZIP quedan para las siguientes fases.
+Estructura y especificación creadas. El script de descargas base quedó preparado y su sintaxis Bash fue comprobada. Aún faltan los JAR de plugins, las pruebas reales de arranque y permisos, el ajuste final de memoria para Embotic y la validación del ZIP en el panel.
