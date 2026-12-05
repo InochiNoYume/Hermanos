@@ -17,15 +17,15 @@ command -v curl >/dev/null || { echo "Falta curl." >&2; exit 1; }
 command -v jq >/dev/null || { echo "Falta jq." >&2; exit 1; }
 mkdir -p "$OUT/plugins" "$OUT/world/datapacks"
 
-echo "[1/6] Descargando Purpur $MC_VERSION build $PURPUR_BUILD..."
+echo "[1/3] Descargando Purpur $MC_VERSION build $PURPUR_BUILD..."
 curl --fail --location --retry 3 \
   "https://api.purpurmc.org/v2/purpur/$MC_VERSION/$PURPUR_BUILD/download" \
   --output "$OUT/purpur-$MC_VERSION-$PURPUR_BUILD.jar"
 
-echo "[2/6] Descargando plugins fijados desde Modrinth..."
-for entry in "\${PLUGIN_VERSIONS[@]}"; do
-  name="\${entry%%|*}"
-  version_id="\${entry##*|}"
+echo "[2/3] Descargando plugins fijados desde Modrinth..."
+for entry in "${PLUGIN_VERSIONS[@]}"; do
+  name="${entry%%|*}"
+  version_id="${entry##*|}"
   META="$(curl --fail --silent --show-error "https://api.modrinth.com/v2/version/$version_id")"
   FILE_URL="$(printf '%s' "$META" | jq -r '.files[] | select(.primary == true) | .url' | head -n1)"
   FILE_NAME="$(printf '%s' "$META" | jq -r '.files[] | select(.primary == true) | .filename' | head -n1)"
@@ -46,7 +46,7 @@ for entry in "\${PLUGIN_VERSIONS[@]}"; do
   fi
 done
 
-echo "[3/6] Descargando Dungeons and Taverns v4.6.3 desde Modrinth..."
+echo "[3/3] Descargando Dungeons and Taverns v4.6.3 desde Modrinth..."
 META="$(curl --fail --silent --show-error "https://api.modrinth.com/v2/version/$DATAPACK_VERSION_ID")"
 FILE_URL="$(printf '%s' "$META" | jq -r '.files[] | select(.primary == true) | .url' | head -n1)"
 FILE_NAME="$(printf '%s' "$META" | jq -r '.files[] | select(.primary == true) | .filename' | head -n1)"
