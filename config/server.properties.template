@@ -1,0 +1,11 @@
+# Plantilla SURVIVAL D - revisar con el panel de Embotic antes de aplicar
+# El valor offline requiere AuthMe + whitelist y pruebas de seguridad.
+max-players=3
+online-mode=false
+white-list=true
+enforce-whitelist=true
+pvp=false
+difficulty=hard
+view-distance=6
+simulation-distance=4
+# No establecer world-size: el mundo debe permanecer sin borde artificial.
