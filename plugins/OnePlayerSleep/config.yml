@@ -3,7 +3,7 @@
 
 # Plugin Display Name
 # Change this to match your server name (e.g., GlaceSleep, DreamSleep, etc.)
-plugin-name: "OnePlayerSleep"
+plugin-name: "Descanso Compartido"
 
 # Enable/Disable plugin on startup
 enabled-on-startup: true
@@ -24,14 +24,14 @@ message-settings:
 
 # Messages (Use & for color codes)
 messages:
-  night-skipped: "&6Night skipped by %player%"
-  plugin-enabled: "&a%plugin% enabled!"
-  plugin-disabled: "&c%plugin% disabled!"
-  plugin-reloaded: "&a%plugin% configuration reloaded!"
-  no-permission: "&cYou don't have permission to use this command."
-  status-enabled: "&6%plugin% is currently &aenabled&6."
-  status-disabled: "&6%plugin% is currently &cdisabled&6."
-  usage: "&6Usage: /oneplayersleep <enable|disable|reload>"
+  night-skipped: "&6La noche fue omitida por %player%."
+  plugin-enabled: "&a%plugin% está activado."
+  plugin-disabled: "&c%plugin% está desactivado."
+  plugin-reloaded: "&aLa configuración de %plugin% se ha recargado."
+  no-permission: "&cNo tienes permiso para usar este comando."
+  status-enabled: "&6%plugin% está actualmente &aactivado&6."
+  status-disabled: "&6%plugin% está actualmente &cdesactivado&6."
+  usage: "&6Uso: /oneplayersleep <enable|disable|reload>"
 
 # Do not modify this
 config-version: 1
