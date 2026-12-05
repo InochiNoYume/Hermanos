@@ -2,6 +2,7 @@ project: SURVIVAL-D
 minecraft: "1.21.4"
 server_software: Purpur
 server_software_version: "1.21.4"
+purpur_build: 2416
 java: 21
 hosting: Embotic
 resources:
@@ -20,21 +21,29 @@ server:
   online_mode: true
 plugins:
   - id: EssentialsX
+    version: "2.21.0"
     role: commands-and-homes
-    status: verify-release-for-1.21.4
-  - id: LuckPerms
+    source: "https://github.com/EssentialsX/Essentials/releases"
+  - id: LuckPerms-Bukkit
+    version: "5.5.71-bukkit"
     role: permissions
-    status: verify-release-for-1.21.4
-  - id: CoreProtect
+    source: "https://modrinth.com/plugin/luckperms/versions"
+  - id: CoreProtect-CE
+    version: "23.0"
     role: block-audit
-    status: verify-release-for-1.21.4
+    source: "https://github.com/PlayPro/CoreProtect/releases"
   - id: AuraSkills
+    version: "2.2.8"
     role: deep-rpg-progression
-    status: verify-release-for-1.21.4
-  - id: Graves
+    source: "https://hangar.papermc.io/Archy/AuraSkills/versions/"
+  - id: GraveVault
+    version: "latest-validated-for-1.21.4"
     role: owner-only-death-graves
-    status: select-and-test-compatible-plugin
+    source: "https://modrinth.com/plugin/gravevault"
+    status: validate-jar-and-owner-protection-before-install
 datapacks:
   - id: Dungeons-and-Taverns
+    version: "4.6.3"
     minecraft: "1.21.4"
-    status: verify-exact-release-and-worldgen-compatibility
+    source: "https://modrinth.com/datapack/dungeons-and-taverns"
+    status: verify-exact-file-and-license-before-packaging
