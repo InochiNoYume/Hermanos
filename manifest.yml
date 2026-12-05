@@ -22,18 +22,22 @@ server:
 plugins:
   - id: EssentialsX
     version: "2.21.0"
+    version_id: "SKQwLLoQ"
     role: commands-and-homes
     source: "https://github.com/EssentialsX/Essentials/releases"
   - id: LuckPerms-Bukkit
     version: "5.5.71-bukkit"
+    version_id: "b0mk8uS6"
     role: permissions
     source: "https://modrinth.com/plugin/luckperms/versions"
   - id: CoreProtect-CE
     version: "23.0"
+    version_id: "anOhDobp"
     role: block-audit
     source: "https://github.com/PlayPro/CoreProtect/releases"
   - id: AuraSkills
     version: "2.2.8"
+    version_id: "fRvQaJjA"
     role: deep-rpg-progression
     source: "https://hangar.papermc.io/Archy/AuraSkills/versions/"
   - id: GraveVault
