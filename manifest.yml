@@ -17,7 +17,7 @@ server:
   pvp: false
   world_border: disabled
   whitelist: true
-  online_mode: false
+  online_mode: true
 plugins:
   - id: EssentialsX
     role: commands-and-homes
@@ -31,9 +31,6 @@ plugins:
   - id: AuraSkills
     role: deep-rpg-progression
     status: verify-release-for-1.21.4
-  - id: AuthMeReloaded
-    role: offline-mode-authentication
-    status: verify-release-and-security-configuration
   - id: Graves
     role: owner-only-death-graves
     status: select-and-test-compatible-plugin
