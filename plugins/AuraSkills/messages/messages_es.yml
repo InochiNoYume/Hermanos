@@ -235,7 +235,7 @@ abilities:
     desc: "Gana 1 experiencia de Minecraft por cada {value} de experiencia de habilidad que ganes."
     info: "1 EXP/{value} EXP de Habilidad"
   enchanter:
-    name: Encantador
+    name: Encantamiento
     desc: "Gana un {value}% más de XP de Encantador."
     info: "+{value}% XP"
   xp_warrior:
@@ -622,7 +622,7 @@ mana_abilities:
     start: "<gold>¡Replantación Activada! <gray>(-{mana} {mana_unit})"
     end: "<gray>Replantar se ha agotado"
   treecapitator:
-    name: Treecapitator
+    name: Talador de árboles
     desc: "Rompe árboles enteros instantáneamente por {value} segundos. <1>[Haz click derecho al hacha y rompe un tronco para activar]"
     raise: "<gray>Levantaste tu hacha"
     lower: "<gray>Bajaste tu hacha"
@@ -679,8 +679,8 @@ skills:
     name: Minería
     desc: "Mina piedra y minerales para ganar XP de Minería {xp_unit}"
   fishing:
-    name: Pescadería
-    desc: "Captura pescados para ganar XP de Pescadería {xp_unit}"
+    name: Pesca
+    desc: "Pesca para ganar experiencia de Pesca {xp_unit}"
   excavation:
     name: Excavación
     desc: "Cava con una pala para ganar XP de Excavación {xp_unit}"
@@ -703,10 +703,10 @@ skills:
     name: Alquimia
     desc: "Hacer y salpicar pociones para ganar {xp_unit} de Alquimia"
   enchanting:
-    name: Encantador
+    name: Encantamiento
     desc: "Encantar, combinar, y objetos de la afiladora ganan {xp_unit} de Encantador"
   sorcery:
-    name: Brujería
+    name: Hechicería
     desc: "Usa habilidades de maná para ganar {xp_unit} de Hechicería"
   healing:
     name: Curación
@@ -721,7 +721,7 @@ sources:
     tropical_fish: Pez tropical
     pufferfish: Pez globo
     treasure: Cofre del tesoro
-    junk: Items basura
+    junk: Objetos comunes
     rare: Botín Raro
     epic: Botín Épico
   damage:
@@ -767,7 +767,7 @@ sources:
     combine_armor_per_level: Combina armaduras con libros
     combine_tool_per_level: Combina herramientas con libros
   grindstone:
-    grindstone_per_level: Desencanta objetos con la afildora
+    grindstone_per_level: Desencanta objetos con la piedra de afilar
   units:
     damage: Daño
     meter: Metro
@@ -796,8 +796,8 @@ stats:
     name: Resistencia
     desc: "La Resistencia incrementa la cantidad de de daño reducido de los ataques enemigos."
   crit_chance:
-    name: Chansa de Critía
-    desc: "Chansa de crítica es tu probabilidad de causar un golpe crítico."
+    name: Probabilidad de crítico
+    desc: "La probabilidad de crítico indica qué tan probable es que asestes un golpe crítico."
   crit_damage:
     name: Daño Crítico
     desc: "Daño Crítico es el porcentaje de aumento el daño cuando infliges un golpe crítico."
@@ -828,7 +828,7 @@ traits:
   damage_reduction:
     name: Reducción del Daño
   crit_chance:
-    name: Chansa de Critía
+    name: Probabilidad de crítico
   crit_damage:
     name: Daño Crítico
   movement_speed:
@@ -844,7 +844,7 @@ traits:
   fishing_luck:
     name: Suerte de Pesca
 ui:
-  maxed: MAXED
+  maxed: AL MÁXIMO
 units:
   mana: Maná
   hp: HP
