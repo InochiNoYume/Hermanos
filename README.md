@@ -36,7 +36,7 @@ El servidor mantendrá la autenticación oficial activada (`online-mode=true`) y
 
 Con `curl`, `jq` y `sha512sum` instalados, ejecuta `bash scripts/download-core.sh`. Descarga Purpur 1.21.4 build 2416 y Dungeons and Taverns 4.6.3 en `build/server/`; el datapack se verifica con el SHA-512 publicado por Modrinth. Consulta `scripts/DOWNLOADS.md`.
 
-Los plugins se descargan desde sus fuentes oficiales y no se incluyen en GitHub. GraveVault sigue bloqueado hasta comprobar el JAR exacto y probar el acceso exclusivo del propietario con dos cuentas.
+El script `scripts/download-core.sh` descarga el servidor, los cuatro plugins fijados y el datapack en `build/server/`, verificando hashes SHA-512 cuando el proveedor los publica. GraveVault sigue bloqueado hasta comprobar el JAR exacto y probar el acceso exclusivo del propietario con dos cuentas.
 
 ## Repositorio y ZIP
 
